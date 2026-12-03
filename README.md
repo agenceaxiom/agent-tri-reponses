@@ -58,18 +58,32 @@ npm run test-grille                 # vérifie la grille, gratuit
 npm run eval -- "ce qui a changé"   # examen complet, quelques centimes
 npm run test-boite                  # vérifie l'accès à la boîte, gratuit
 npm run trier-boite                 # trie les vraies réponses, quelques centimes
+npm run tri-du-matin                # trie les réponses reçues depuis hier et écrit un rapport
 ```
 
 ## Branchement sur la vraie boîte
 
 `npm run trier-boite` lit la boîte contact d'Axiom (hébergée chez OVH) par IMAP, puis affiche la catégorie de chaque réponse dans le terminal. Seule la source de l'outil `lire_reponses` change : le reste de l'agent est identique. Premier passage, le 03/12/2026 : 4 messages, dont 3 rapports techniques DMARC classés `hors_sujet` et 1 demande d'arrêt classée `stop`.
 
+## Tri automatique chaque matin
+
+Chaque jour à 8 h, avant la séance d'envoi du pôle Commercial, macOS lance `npm run tri-du-matin` grâce à un agent `launchd` (`~/Library/LaunchAgents/com.agence-axiom.tri-reponses.plist`). Le script :
+- lit seulement les réponses reçues depuis la veille, en lecture seule ;
+- n'appelle pas Claude s'il n'y a rien de nouveau, donc 0 centime ;
+- écrit un rapport dans `tri/AAAA-MM-JJ.txt` (dossier exclu de git) et affiche une notification sur le Mac, avec un ⚠️ s'il y a une demande d'arrêt.
+
+Si le Mac est en veille à 8 h, le tri se lance au réveil. Pour l'arrêter :
+
+```bash
+launchctl bootout gui/$(id -u)/com.agence-axiom.tri-reponses
+```
+
 ## Règles de sécurité
 
 - La clé API reste dans `.env`, exclu de git.
 - Les données de test sont toutes inventées. Elles ne contiennent aucun vrai prospect.
 - L'agent ne fait que **lire et classer**. Il n'envoie aucun e-mail et ne répond à personne. Aucun outil d'envoi n'est installé, et la boîte est ouverte en lecture seule : aucun message n'est marqué comme lu, déplacé ou supprimé.
-- Les vraies réponses ne sont enregistrées nulle part. Elles sont seulement affichées dans le terminal.
+- Les vraies réponses ne sont jamais versionnées. Le tri du matin garde seulement l'expéditeur, la catégorie et les 80 premiers caractères de chaque réponse, dans `tri/`, sur le Mac, et ce dossier est exclu de git.
 
 ## Ce que ce projet m'a appris
 

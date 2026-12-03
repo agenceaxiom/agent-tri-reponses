@@ -9,7 +9,8 @@
     "verifier": "tsc",
     "eval": "tsx --env-file=.env src/eval.ts",
     "trier-boite": "tsx --env-file=.env src/trier-boite.ts",
-    "test-boite": "tsx --env-file=.env src/test-boite.ts"
+    "test-boite": "tsx --env-file=.env src/test-boite.ts",
+    "tri-du-matin": "tsx --env-file=.env src/tri-du-matin.ts"
   },
   "devDependencies": {
     "@types/mailparser": "^3.9.0",
