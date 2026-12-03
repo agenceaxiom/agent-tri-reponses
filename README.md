@@ -29,13 +29,17 @@ L'agent range chaque réponse dans une de ces 4 catégories :
 |---|---|---|---|
 | 03/12/2026 | v1 : consigne de base (définition des 4 catégories) | 20/20 | 0 |
 | 03/12/2026 | v2 : règles de Simon écrites dans la consigne | 20/20 | 0 |
+| 03/12/2026 | v2, sur un jeu durci à 30 cas | 29/30 | 0 |
+| 03/12/2026 | v3 : « porte ouverte sans dire non » = `interesse` | 30/30 | 0 |
 
 La v2 est gardée. Elle obtient le même score, mais les règles de l'entreprise sont maintenant écrites au lieu d'être devinées par le modèle :
 - un refus poli est un `stop` ;
 - une demande d'arrêt l'emporte toujours ;
 - un intérêt repoussé à plus tard est `interesse`.
 
-**Limites honnêtes.** Un 20/20 dès la première version veut surtout dire que ces 20 cas sont à la portée du modèle. Ce n'est pas une preuve qu'il ne se trompera jamais. Les prochaines étapes sont d'ajouter des cas plus difficiles, puis de relancer plusieurs fois le même examen pour mesurer la stabilité. Un modèle d'IA ne répond pas toujours exactement pareil.
+**Le jeu durci.** Comme le 20/20 dès la v1 montrait que l'examen était trop facile, 10 cas plus durs ont été ajoutés : un « stop » caché à la fin d'un long message, de l'ironie, une réponse en anglais, un e-mail non distribué, « On verra. », et un faux « arrêtez » (« Arrêtez pas de m'écrire, ça m'intéresse »). La v2 a obtenu 29/30 : elle a classé « On verra. » en `question`. La règle manquante a été ajoutée dans la v3, qui obtient 30/30.
+
+**Limites honnêtes.** Chaque version n'a été mesurée qu'une fois, alors qu'un modèle d'IA ne répond pas toujours exactement pareil. La prochaine étape est de relancer plusieurs fois le même examen pour mesurer la stabilité, et de continuer à ajouter des cas difficiles tirés des vraies réponses.
 
 ## Lancer le projet
 
@@ -49,13 +53,20 @@ ANTHROPIC_API_KEY=...
 npm install
 npm run test-grille                 # vérifie la grille, gratuit
 npm run eval -- "ce qui a changé"   # examen complet, quelques centimes
+npm run test-boite                  # vérifie l'accès à la boîte, gratuit
+npm run trier-boite                 # trie les vraies réponses, quelques centimes
 ```
+
+## Branchement sur la vraie boîte
+
+`npm run trier-boite` lit la boîte contact d'Axiom (hébergée chez OVH) par IMAP, puis affiche la catégorie de chaque réponse dans le terminal. Seule la source de l'outil `lire_reponses` change : le reste de l'agent est identique. Premier passage, le 03/12/2026 : 4 messages, dont 3 rapports techniques DMARC classés `hors_sujet` et 1 demande d'arrêt classée `stop`.
 
 ## Règles de sécurité
 
 - La clé API reste dans `.env`, exclu de git.
 - Les données de test sont toutes inventées. Elles ne contiennent aucun vrai prospect.
-- L'agent ne fait que **lire et classer**. Il n'envoie aucun e-mail et ne répond à personne.
+- L'agent ne fait que **lire et classer**. Il n'envoie aucun e-mail et ne répond à personne. Aucun outil d'envoi n'est installé, et la boîte est ouverte en lecture seule : aucun message n'est marqué comme lu, déplacé ou supprimé.
+- Les vraies réponses ne sont enregistrées nulle part. Elles sont seulement affichées dans le terminal.
 
 ## Ce que ce projet m'a appris
 
