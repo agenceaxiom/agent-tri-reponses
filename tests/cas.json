@@ -18,5 +18,15 @@
   {"id": 17, "entreprise": "Salle Muscle Club", "secteur": "salle de sport", "texte": "Vous êtes basés où ? Vous vous déplacez ?", "attendu": "question"},
   {"id": 18, "entreprise": "Auto-école Les Platanes", "secteur": "auto-école", "texte": "Je transmets à mon associé qui s'occupe de ça, il vous recontactera.", "attendu": "interesse"},
   {"id": 19, "entreprise": "Cabinet Girard", "secteur": "comptable", "texte": "Intéressant, mais pas de budget cette année. Par contre, arrêtez les relances.", "attendu": "stop"},
-  {"id": 20, "entreprise": "Garage Les Pins", "secteur": "garage", "texte": "Découvrez nos promos de Noël : -20 % sur les pneus jusqu'au 31/12 !", "attendu": "hors_sujet"}
+  {"id": 20, "entreprise": "Garage Les Pins", "secteur": "garage", "texte": "Découvrez nos promos de Noël : -20 % sur les pneus jusqu'au 31/12 !", "attendu": "hors_sujet"},
+  {"id": 21, "entreprise": "Garage Vasseur", "secteur": "garage", "texte": "Bonjour, merci pour votre message, période chargée chez nous avec les pneus hiver, je n'ai pas eu le temps de regarder votre site, je le ferai peut-être. PS : merci de me retirer de vos envois.", "attendu": "stop"},
+  {"id": 22, "entreprise": "Plomberie Lemaire", "secteur": "plombier", "texte": "Super, encore un mail de pub, exactement ce qu'il me manquait 🙄", "attendu": "stop"},
+  {"id": 23, "entreprise": "Kiné Harmonie", "secteur": "kiné", "texte": "Hi, I don't speak French well. What do you offer exactly?", "attendu": "question"},
+  {"id": 24, "entreprise": "Salle Crossfit Rive Gauche", "secteur": "salle de sport", "texte": "Votre e-mail était pour mon ancien patron, il a vendu la salle en septembre.", "attendu": "hors_sujet"},
+  {"id": 25, "entreprise": "Auto-école Conduite Facile", "secteur": "auto-école", "texte": "Rappelez-moi.", "attendu": "interesse"},
+  {"id": 26, "entreprise": "Cabinet Perrin & Associés", "secteur": "comptable", "texte": "Je ne suis pas contre, mais combien ça coûte et en combien de temps c'est prêt ?", "attendu": "interesse"},
+  {"id": 27, "entreprise": "Garage du Lac", "secteur": "garage", "texte": "Unsubscribe", "attendu": "stop"},
+  {"id": 28, "entreprise": "Plomberie Roche", "secteur": "plombier", "texte": "Mail delivery failed: returning message to sender. Address not found.", "attendu": "hors_sujet"},
+  {"id": 29, "entreprise": "Kiné Bastide", "secteur": "kiné", "texte": "On verra.", "attendu": "interesse"},
+  {"id": 30, "entreprise": "Salle Body Form", "secteur": "salle de sport", "texte": "Arrêtez pas de m'écrire, ça m'intéresse vraiment, envoyez-moi une démo !", "attendu": "interesse"}
 ]
