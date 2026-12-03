@@ -1,0 +1,22 @@
+[
+  {"id": 1, "entreprise": "Garage des Tilleuls", "secteur": "garage", "texte": "Bonjour, oui ça m'intéresse. On peut s'appeler jeudi ?", "attendu": "interesse"},
+  {"id": 2, "entreprise": "Plomberie Durand & Fils", "secteur": "plombier", "texte": "STOP", "attendu": "stop"},
+  {"id": 3, "entreprise": "Kiné Les Lilas", "secteur": "kiné", "texte": "Merci de ne plus m'écrire.", "attendu": "stop"},
+  {"id": 4, "entreprise": "Auto-école Feu Vert", "secteur": "auto-école", "texte": "Ça coûte combien, un site comme ça ?", "attendu": "question"},
+  {"id": 5, "entreprise": "Cabinet Morel Expertise", "secteur": "comptable", "texte": "Je suis absent jusqu'au 15 décembre. Pour toute urgence, contactez le standard.", "attendu": "hors_sujet"},
+  {"id": 6, "entreprise": "Salle FitBox Lyon", "secteur": "salle de sport", "texte": "Merci pour votre message, mais nous avons déjà un prestataire dont nous sommes satisfaits. Bonne continuation.", "attendu": "stop"},
+  {"id": 7, "entreprise": "Garage Auto Sud", "secteur": "garage", "texte": "Désinscription", "attendu": "stop"},
+  {"id": 8, "entreprise": "Plomberie Martin", "secteur": "plombier", "texte": "Pourquoi pas, mais pas avant mars, là on est débordés.", "attendu": "interesse"},
+  {"id": 9, "entreprise": "Kiné du Parc", "secteur": "kiné", "texte": "Vous faites aussi la prise de rendez-vous en ligne ?", "attendu": "question"},
+  {"id": 10, "entreprise": "Cabinet Lefort", "secteur": "comptable", "texte": "Bonjour, je cherche un expert-comptable pour ma SCI. Vous prenez de nouveaux clients ?", "attendu": "hors_sujet"},
+  {"id": 11, "entreprise": "Salle Gym Énergie", "secteur": "salle de sport", "texte": "Très intéressant ! Vous pouvez m'envoyer des exemples de sites que vous avez faits ?", "attendu": "interesse"},
+  {"id": 12, "entreprise": "Auto-école Permis Plus", "secteur": "auto-école", "texte": "Retirez mon adresse de votre liste svp", "attendu": "stop"},
+  {"id": 13, "entreprise": "Garage Central", "secteur": "garage", "texte": "Qui vous a donné mon adresse e-mail ?", "attendu": "question"},
+  {"id": 14, "entreprise": "Cabinet Dubreuil", "secteur": "comptable", "texte": "Message automatique : votre e-mail a bien été reçu, nous vous répondrons sous 48 h.", "attendu": "hors_sujet"},
+  {"id": 15, "entreprise": "Kiné Saint-Jean", "secteur": "kiné", "texte": "Oui pourquoi pas, appelez-moi au cabinet entre 12 h et 14 h.", "attendu": "interesse"},
+  {"id": 16, "entreprise": "Plomberie Express", "secteur": "plombier", "texte": "Non merci.", "attendu": "stop"},
+  {"id": 17, "entreprise": "Salle Muscle Club", "secteur": "salle de sport", "texte": "Vous êtes basés où ? Vous vous déplacez ?", "attendu": "question"},
+  {"id": 18, "entreprise": "Auto-école Les Platanes", "secteur": "auto-école", "texte": "Je transmets à mon associé qui s'occupe de ça, il vous recontactera.", "attendu": "interesse"},
+  {"id": 19, "entreprise": "Cabinet Girard", "secteur": "comptable", "texte": "Intéressant, mais pas de budget cette année. Par contre, arrêtez les relances.", "attendu": "stop"},
+  {"id": 20, "entreprise": "Garage Les Pins", "secteur": "garage", "texte": "Découvrez nos promos de Noël : -20 % sur les pneus jusqu'au 31/12 !", "attendu": "hors_sujet"}
+]
