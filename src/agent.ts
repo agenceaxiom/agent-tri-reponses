@@ -17,7 +17,8 @@ Catégories :
 Règles d'Axiom pour les cas limites :
 - Un refus, même poli (« non merci », « nous avons déjà un prestataire »), est un stop : on ne relance pas quelqu'un qui a dit non.
 - Une demande d'arrêt l'emporte toujours, même si le message dit aussi être intéressé.
-- Un intérêt repoussé à plus tard (« pas avant mars ») ou transmis à un collègue est interesse.`;
+- Un intérêt repoussé à plus tard (« pas avant mars ») ou transmis à un collègue est interesse.
+- Une réponse qui laisse la porte ouverte sans dire non (« on verra », « pourquoi pas ») est interesse.`;
 
 // D'où viennent les réponses : le fichier de tests (par défaut) ou la vraie boîte (voir boite.ts).
 export type Source = () => Promise<Reponse[]>;
