@@ -8,7 +8,8 @@
     "boucle": "tsx --env-file=.env src/boucle-manuelle.ts",
     "verifier": "tsc",
     "eval": "tsx --env-file=.env src/eval.ts",
-    "trier-boite": "tsx --env-file=.env src/trier-boite.ts"
+    "trier-boite": "tsx --env-file=.env src/trier-boite.ts",
+    "test-boite": "tsx --env-file=.env src/test-boite.ts"
   },
   "devDependencies": {
     "@types/mailparser": "^3.9.0",
