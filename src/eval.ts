@@ -7,7 +7,7 @@ import { noter, type Cas } from "./grille.ts";
 const changement = process.argv[2] ?? "(non précisé)";
 const cas: Cas[] = JSON.parse(readFileSync("tests/cas.json", "utf8"));
 
-const predictions = await trier("tests/cas.json");
+const predictions = await trier();
 const r = noter(cas, predictions);
 
 console.log(`\n${r.justes}/${r.total}, ${r.stopRates} stop raté${r.stopRates > 1 ? "s" : ""}`);

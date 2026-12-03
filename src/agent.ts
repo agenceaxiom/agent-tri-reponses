@@ -4,6 +4,7 @@ import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { readFileSync } from "node:fs";
 import { CATEGORIES, type Cas } from "./grille.ts";
+import type { Reponse } from "./boite.ts";
 
 // La consigne donnée à l'agent. C'est ce texte qu'on modifiera à l'étape 5 pour faire monter le score.
 export const CONSIGNE = `Tu tries les réponses reçues par Axiom, une agence qui envoie des e-mails de prospection à des artisans et des PME.
@@ -18,8 +19,17 @@ Règles d'Axiom pour les cas limites :
 - Une demande d'arrêt l'emporte toujours, même si le message dit aussi être intéressé.
 - Un intérêt repoussé à plus tard (« pas avant mars ») ou transmis à un collègue est interesse.`;
 
+// D'où viennent les réponses : le fichier de tests (par défaut) ou la vraie boîte (voir boite.ts).
+export type Source = () => Promise<Reponse[]>;
+
+export const depuisFichier = (fichier: string): Source => async () => {
+  const cas: Cas[] = JSON.parse(readFileSync(fichier, "utf8"));
+  // On n'envoie surtout PAS la catégorie attendue : l'agent ne doit pas voir les corrigés.
+  return cas.map(({ id, entreprise, texte }) => ({ id, entreprise, texte }));
+};
+
 // Lance l'agent et renvoie, pour chaque id, la catégorie qu'il a choisie.
-export async function trier(fichier = "tests/cas.json"): Promise<Map<number, string>> {
+export async function trier(source: Source = depuisFichier("tests/cas.json")): Promise<Map<number, string>> {
   const client = new Anthropic(); // lit ANTHROPIC_API_KEY dans l'environnement
   const choix = new Map<number, string>();
 
@@ -27,11 +37,7 @@ export async function trier(fichier = "tests/cas.json"): Promise<Map<number, str
     name: "lire_reponses",
     description: "Renvoie la liste des réponses de prospects à trier (id, entreprise, texte).",
     inputSchema: z.object({}),
-    run: async () => {
-      const cas: Cas[] = JSON.parse(readFileSync(fichier, "utf8"));
-      // On n'envoie surtout PAS la catégorie attendue : l'agent ne doit pas voir les corrigés.
-      return JSON.stringify(cas.map(({ id, entreprise, texte }) => ({ id, entreprise, texte })));
-    },
+    run: async () => JSON.stringify(await source()),
   });
 
   const classerReponse = betaZodTool({

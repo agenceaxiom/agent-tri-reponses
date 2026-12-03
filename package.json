@@ -7,15 +7,19 @@
     "test-grille": "tsx src/test-grille.ts",
     "boucle": "tsx --env-file=.env src/boucle-manuelle.ts",
     "verifier": "tsc",
-    "eval": "tsx --env-file=.env src/eval.ts"
+    "eval": "tsx --env-file=.env src/eval.ts",
+    "trier-boite": "tsx --env-file=.env src/trier-boite.ts"
   },
   "devDependencies": {
+    "@types/mailparser": "^3.9.0",
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.2",
     "zod": "^4.6.7"
   }
 }
