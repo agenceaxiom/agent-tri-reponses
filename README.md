@@ -31,6 +31,7 @@ L'agent range chaque réponse dans une de ces 4 catégories :
 | 03/12/2026 | v2 : règles de Simon écrites dans la consigne | 20/20 | 0 |
 | 03/12/2026 | v2, sur un jeu durci à 30 cas | 29/30 | 0 |
 | 03/12/2026 | v3 : « porte ouverte sans dire non » = `interesse` | 30/30 | 0 |
+| 03/12/2026 | v3, test de stabilité : 3 passages de plus | 30/30, 30/30, 30/30 | 0 |
 
 La v2 est gardée. Elle obtient le même score, mais les règles de l'entreprise sont maintenant écrites au lieu d'être devinées par le modèle :
 - un refus poli est un `stop` ;
@@ -39,7 +40,9 @@ La v2 est gardée. Elle obtient le même score, mais les règles de l'entreprise
 
 **Le jeu durci.** Comme le 20/20 dès la v1 montrait que l'examen était trop facile, 10 cas plus durs ont été ajoutés : un « stop » caché à la fin d'un long message, de l'ironie, une réponse en anglais, un e-mail non distribué, « On verra. », et un faux « arrêtez » (« Arrêtez pas de m'écrire, ça m'intéresse »). La v2 a obtenu 29/30 : elle a classé « On verra. » en `question`. La règle manquante a été ajoutée dans la v3, qui obtient 30/30.
 
-**Limites honnêtes.** Chaque version n'a été mesurée qu'une fois, alors qu'un modèle d'IA ne répond pas toujours exactement pareil. La prochaine étape est de relancer plusieurs fois le même examen pour mesurer la stabilité, et de continuer à ajouter des cas difficiles tirés des vraies réponses.
+**Stabilité.** Un modèle d'IA ne répond pas toujours exactement pareil. La v3 a donc été relancée 3 fois de plus sur les 30 cas. Résultat : 4 passages sur 4 à 30/30, sans aucun stop raté.
+
+**Limites honnêtes.** 30 cas inventés ne remplacent pas des centaines de vraies réponses. Le score dit que l'agent applique correctement les règles écrites, pas qu'il ne se trompera jamais sur un cas imprévu. La suite logique : transformer chaque vraie réponse difficile en nouveau cas de test, anonymisé et validé par Simon.
 
 ## Lancer le projet
 
